@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сардиния & Неаполь - Май 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #f5f0e8;
+    --blush: #f2d7d5;
+    --lavender: #d5d0e5;
+    --sky: #c8dae5;
+    --mint: #c8e0d5;
+    --peach: #f0d5c0;
+    --warm-gray: #8a8580;
+    --dark: #3a3530;
+    --white: #fefcfa;
+    --coral-soft: #e8a598;
+    --blue-soft: #95b8cc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--sand);
+    color: var(--dark);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ===== MAP LINKS ===== */
+  a.map-link {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--warm-gray);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  a.map-link:hover {
+    color: var(--coral-soft);
+    border-bottom-color: var(--coral-soft);
+  }
+
+  a.map-link::after {
+    content: ' \2197';
+    font-size: 0.7em;
+    opacity: 0.4;
+    transition: opacity 0.2s;
+  }
+
+  a.map-link:hover::after { opacity: 1; }
+
+  /* inside rec cards - title links */
+  .rec-card h4 a.map-link {
+    border-bottom: none;
+  }
+
+  .rec-card h4 a.map-link:hover {
+    color: var(--coral-soft);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(165deg, var(--blush) 0%, var(--peach) 25%, var(--sand) 50%, var(--sky) 75%, var(--mint) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(200,218,229,0.3) 0%, transparent 50%);
+    animation: float 20s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(2%, -2%) rotate(1deg); }
+    66% { transform: translate(-1%, 1%) rotate(-1deg); }
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--coral-soft); }
+
+  .hero .subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--warm-gray);
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .hero .dates {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .date-pill {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(10px);
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s ease-in-out infinite;
+    color: var(--warm-gray);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ===== STICKY NAV ===== */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245, 240, 232, 0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+  }
+
+  .nav button {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: none;
+    border: none;
+    padding: 1rem 1.5rem;
+    color: var(--warm-gray);
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s;
+  }
+
+  .nav button:hover { color: var(--dark); }
+
+  .nav button.active {
+    color: var(--dark);
+    font-weight: 500;
+  }
+
+  .nav button.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 24px; height: 2px;
+    background: var(--coral-soft);
+    border-radius: 2px;
+  }
+
+  /* ===== PAGES ===== */
+  .page {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .page.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== OVERVIEW ===== */
+  .overview-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .info-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+    transition: transform 0.3s ease;
+  }
+
+  .info-card:hover { transform: translateY(-3px); }
+
+  .info-card .icon { font-size: 1.4rem; margin-bottom: 0.6rem; }
+
+  .info-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .info-card p { font-size: 0.82rem; color: var(--warm-gray); line-height: 1.6; }
+  .info-card .detail { font-weight: 500; color: var(--dark); }
+
+  /* route strip */
+  .route-strip {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .route-dot {
+    background: var(--white);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+  }
+
+  .route-arrow {
+    color: var(--warm-gray);
+    font-size: 0.7rem;
+  }
+
+  /* ===== SECTION (shared) ===== */
+  .section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem;
+  }
+
+  /* ===== PART HEADER ===== */
+  .part-header {
+    text-align: center;
+    padding: 4rem 1.5rem 2.5rem;
+  }
+
+  .part-header.sardinia { background: linear-gradient(135deg, var(--sky) 0%, var(--mint) 100%); }
+  .part-header.naples { background: linear-gradient(135deg, var(--peach) 0%, var(--blush) 100%); }
+
+  .part-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+
+  .part-header .part-dates {
+    font-size: 0.82rem;
+    color: var(--warm-gray);
+    letter-spacing: 0.1em;
+  }
+
+  .part-header .part-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--warm-gray);
+    margin-top: 0.5rem;
+  }
+
+  /* ===== DAY TABS ===== */
+  .day-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 2rem 1.5rem 0;
+    max-width: 800px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+
+  .day-tab {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 50px;
+    padding: 0.5rem 1.2rem;
+    cursor: pointer;
+    color: var(--warm-gray);
+    transition: all 0.3s;
+  }
+
+  .day-tab:hover { border-color: var(--coral-soft); color: var(--dark); }
+
+  .day-tab.active {
+    background: var(--dark);
+    color: var(--white);
+    border-color: var(--dark);
+    font-weight: 500;
+  }
+
+  /* ===== DAY CONTENT ===== */
+  .day-content {
+    display: none;
+    animation: fadeIn 0.35s ease;
+  }
+
+  .day-content.active { display: block; }
+
+  .day-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 2rem 0 0.75rem;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .day-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--coral-soft);
+  }
+
+  .day-meta { flex: 1; }
+
+  .day-meta .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .day-meta .day-date {
+    font-size: 0.8rem;
+    color: var(--warm-gray);
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.5rem; bottom: 0.5rem;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--blush), var(--sky), var(--mint));
+    border-radius: 2px;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem; top: 0.55rem;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid var(--coral-soft);
+    transform: translateX(-3px);
+  }
+
+  .timeline-item.flight::before { border-color: var(--blue-soft); background: var(--blue-soft); }
+  .timeline-item.food::before { border-color: var(--peach); background: var(--peach); }
+  .timeline-item.explore::before { border-color: var(--mint); background: var(--mint); }
+  .timeline-item.stay::before { border-color: var(--lavender); background: var(--lavender); }
+
+  .timeline-time {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--warm-gray);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-title {
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.85rem;
+    color: var(--warm-gray);
+    line-height: 1.6;
+  }
+
+  /* ===== REC CARDS ===== */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin: 2.5rem 0 0.75rem;
+  }
+
+  .recs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .rec-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 1px 10px rgba(0,0,0,0.03);
+  }
+
+  .rec-tag {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+  }
+
+  .rec-tag.restaurant { background: var(--peach); }
+  .rec-tag.beach { background: var(--sky); }
+  .rec-tag.pizza { background: var(--blush); }
+  .rec-tag.view { background: var(--mint); }
+
+  .rec-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .rec-card p { font-size: 0.8rem; color: var(--warm-gray); line-height: 1.5; }
+
+  .rec-card .rec-address {
+    font-size: 0.7rem;
+    color: var(--blue-soft);
+    margin-top: 0.4rem;
+  }
+
+  /* ===== TIPS ===== */
+  .tips {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-top: 1.5rem;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+  }
+
+  .tips h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .tip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .tip-item { font-size: 0.82rem; line-height: 1.6; }
+  .tip-item strong { display: block; font-weight: 500; color: var(--dark); margin-bottom: 0.15rem; }
+  .tip-item span { color: var(--warm-gray); }
+
+  /* ===== TRY LIST ===== */
+  .try-list { list-style: none; margin-top: 1rem; }
+
+  .try-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    font-size: 0.88rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+
+  .try-list li:last-child { border: none; }
+  .try-emoji { font-size: 1rem; flex-shrink: 0; }
+  .try-name { font-weight: 500; }
+  .try-note { color: var(--warm-gray); font-size: 0.82rem; }
+
+  /* ===== OPTION TOGGLE ===== */
+  .option-toggle {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .option-btn {
+    font-family: 'Inter', sans-serif;
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 12px;
+    background: var(--white);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s;
+    font-size: 0.82rem;
+    color: var(--warm-gray);
+  }
+
+  .option-btn:hover { border-color: var(--coral-soft); }
+
+  .option-btn.active {
+    background: var(--dark);
+    color: var(--white);
+    border-color: var(--dark);
+  }
+
+  .option-btn .option-label {
+    font-weight: 500;
+    display: block;
+    color: inherit;
+  }
+
+  .option-btn .option-sub {
+    font-size: 0.72rem;
+    margin-top: 0.15rem;
+    opacity: 0.7;
+  }
+
+  .option-content { display: none; animation: fadeIn 0.35s ease; }
+  .option-content.active { display: block; }
+
+  /* ===== TOP-10 CARDS ===== */
+  .top-list { list-style: none; margin-top: 1rem; }
+
+  .top-item {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 1px 10px rgba(0,0,0,0.03);
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: transform 0.2s;
+  }
+
+  .top-item:hover { transform: translateX(4px); }
+
+  .top-rank {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--coral-soft);
+    line-height: 1;
+    min-width: 1.8rem;
+    text-align: center;
+    padding-top: 0.15rem;
+  }
+
+  .top-item:nth-child(1) .top-rank { color: var(--coral-soft); }
+  .top-item:nth-child(2) .top-rank { color: var(--coral-soft); opacity: 0.85; }
+  .top-item:nth-child(3) .top-rank { color: var(--coral-soft); opacity: 0.7; }
+
+  .top-body { flex: 1; min-width: 0; }
+
+  .top-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.25rem;
+    flex-wrap: wrap;
+  }
+
+  .top-name {
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  .top-score {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .score-must { background: var(--coral-soft); color: var(--white); }
+  .score-high { background: var(--peach); color: var(--dark); }
+  .score-good { background: var(--sky); color: var(--dark); }
+  .score-nice { background: var(--lavender); color: var(--dark); }
+
+  .top-why {
+    font-size: 0.82rem;
+    color: var(--warm-gray);
+    line-height: 1.5;
+  }
+
+  .top-meta {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .top-tag {
+    font-size: 0.65rem;
+    color: var(--warm-gray);
+    background: var(--sand);
+    padding: 0.1rem 0.5rem;
+    border-radius: 10px;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 4rem 1.5rem;
+    background: linear-gradient(165deg, var(--mint) 0%, var(--sand) 50%, var(--blush) 100%);
+  }
+
+  .footer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer p { color: var(--warm-gray); font-size: 0.85rem; }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 600px) {
+    .hero .dates { flex-direction: column; align-items: center; gap: 0.75rem; }
+    .overview-grid { grid-template-columns: 1fr; }
+    .recs { grid-template-columns: 1fr; }
+    .tip-grid { grid-template-columns: 1fr; }
+    .day-header { flex-direction: column; gap: 0.25rem; }
+    .day-number { font-size: 2rem; }
+    .nav button { padding: 0.8rem 0.8rem; font-size: 0.7rem; }
+    .route-strip { gap: 0.3rem; }
+    .option-toggle { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<div class="hero" id="hero">
+  <div class="hero-content">
+    <h1>Sardinia <em>&</em> Naples</h1>
+    <p class="subtitle">6 - 11 Maggio 2026</p>
+    <div class="dates">
+      <span class="date-pill">Альгеро, Сардиния - 6-8 мая</span>
+      <span class="date-pill">Неаполь, Позиллипо - 8-11 мая</span>
+    </div>
+  </div>
+  <div class="scroll-hint" onclick="document.querySelector('.nav').scrollIntoView({behavior:'smooth'})">вниз</div>
+</div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <button class="active" onclick="showPage('overview', this)">Обзор</button>
+  <button onclick="showPage('sardinia', this)">Сардиния</button>
+  <button onclick="showPage('naples', this)">Неаполь</button>
+  <button onclick="showPage('food', this)">Еда</button>
+  <button onclick="showPage('tips', this)">Советы</button>
+</nav>
+
+<!-- ============================================================ -->
+<!-- PAGE: OVERVIEW                                                 -->
+<!-- ============================================================ -->
+<div class="page active" id="page-overview">
+
+  <div class="route-strip" style="padding-top: 2.5rem;">
+    <span class="route-dot">Варшава</span>
+    <span class="route-arrow">-></span>
+    <span class="route-dot" style="background: var(--sky);">Альгеро</span>
+    <span class="route-arrow">-></span>
+    <span class="route-dot" style="background: var(--peach);">Неаполь</span>
+    <span class="route-arrow">-></span>
+    <span class="route-dot">Варшава</span>
+  </div>
+
+  <div class="overview-grid">
+    <div class="info-card">
+      <div class="icon">✈️</div>
+      <h3>Варшава - Альгеро</h3>
+      <p><span class="detail">6 мая, 09:35 - 12:20</span><br><a href="https://www.google.com/maps/search/?api=1&query=Warsaw+Modlin+Airport" target="_blank" class="map-link">WMI (Modlin)</a> - <a href="https://www.google.com/maps/search/?api=1&query=Alghero+Fertilia+Airport" target="_blank" class="map-link">AHO</a></p>
+    </div>
+    <div class="info-card">
+      <div class="icon">🚗</div>
+      <h3>Toyota Yaris</h3>
+      <p><span class="detail">6 мая 13:00 - 8 мая 18:30</span><br><a href="https://www.google.com/maps/search/?api=1&query=Viaggiare+Rental+Alghero+Airport" target="_blank" class="map-link">Viaggiare Rental</a>, аэропорт</p>
+    </div>
+    <div class="info-card">
+      <div class="icon">🏠</div>
+      <h3><a href="https://www.google.com/maps/search/?api=1&query=Robely+Rooms+Alghero" target="_blank" class="map-link">Robely Rooms</a></h3>
+      <p><span class="detail">Альгеро, 6-8 мая</span><br>Заезд 15:00 / Выезд 10:00</p>
+    </div>
+    <div class="info-card">
+      <div class="icon">✈️</div>
+      <h3>Альгеро - Неаполь</h3>
+      <p><span class="detail">8 мая, 20:10 - 21:25</span><br><a href="https://www.google.com/maps/search/?api=1&query=Alghero+Fertilia+Airport" target="_blank" class="map-link">AHO</a> - <a href="https://www.google.com/maps/search/?api=1&query=Naples+International+Airport" target="_blank" class="map-link">NAP</a></p>
+    </div>
+    <div class="info-card">
+      <div class="icon">🏠</div>
+      <h3><a href="https://www.google.com/maps/search/?api=1&query=Primo+Piano+Posillipo+Via+Posillipo+299+Naples" target="_blank" class="map-link">Primo Piano Posillipo</a></h3>
+      <p><span class="detail">Неаполь, 8-11 мая</span><br>Заезд 14:00 / Выезд 10:00</p>
+    </div>
+    <div class="info-card">
+      <div class="icon">✈️</div>
+      <h3>Неаполь - Варшава</h3>
+      <p><span class="detail">11 мая, 17:30 - 19:50</span><br><a href="https://www.google.com/maps/search/?api=1&query=Naples+International+Airport" target="_blank" class="map-link">NAP</a> - <a href="https://www.google.com/maps/search/?api=1&query=Warsaw+Chopin+Airport" target="_blank" class="map-link">WAW (Chopin)</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: SARDINIA                                                 -->
+<!-- ============================================================ -->
+<div class="page" id="page-sardinia">
+
+  <div class="part-header sardinia">
+    <h2>Альгеро, Сардиния</h2>
+    <p class="part-dates">6 - 8 мая 2026</p>
+    <p class="part-tagline">Маленькая Барселона на Средиземном море</p>
+  </div>
+
+  <div class="day-tabs" id="sardinia-tabs">
+    <button class="day-tab active" onclick="showDay('sardinia', 1, this)">6 мая - Прилет</button>
+    <button class="day-tab" onclick="showDay('sardinia', 2, this)">7 мая - Гроты и море</button>
+    <button class="day-tab" onclick="showDay('sardinia', 3, this)">8 мая - Отъезд</button>
+    <button class="day-tab" onclick="showDay('sardinia', 'beaches', this)">Пляжи</button>
+    <button class="day-tab" onclick="showDay('sardinia', 'top', this)">Топ-10</button>
+  </div>
+
+  <div class="section">
+
+    <!-- Day 1 -->
+    <div class="day-content active" id="sardinia-day-1">
+      <div class="day-header">
+        <div class="day-number">01</div>
+        <div class="day-meta">
+          <div class="day-title">Прилет и старый город</div>
+          <div class="day-date">Вторник, 6 мая</div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item flight">
+          <div class="timeline-time">09:35 - 12:20</div>
+          <div class="timeline-title">Перелет WMI - <a href="https://www.google.com/maps/search/?api=1&query=Alghero+Fertilia+Airport" target="_blank" class="map-link">Альгеро</a></div>
+          <div class="timeline-desc">Кофе в Модлине, а при посадке - бирюзовая вода Сардинии в иллюминаторе</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">13:00</div>
+          <div class="timeline-title">Забрать Toyota Yaris</div>
+          <div class="timeline-desc"><a href="https://www.google.com/maps/search/?api=1&query=Viaggiare+Rental+Alghero+Airport" target="_blank" class="map-link">Viaggiare Rental</a> в аэропорту. Дороги хорошие, машина идеальна для узких прибрежных дорог</div>
+        </div>
+        <div class="timeline-item stay">
+          <div class="timeline-time">15:00</div>
+          <div class="timeline-title">Заселение в <a href="https://www.google.com/maps/search/?api=1&query=Robely+Rooms+Alghero" target="_blank" class="map-link">Robely Rooms</a></div>
+          <div class="timeline-desc">Бросить вещи, освежиться. Парковка за пределами старого города: белые линии = бесплатно, синие = платно (~1 EUR/ч)</div>
+        </div>
+        <div class="timeline-item explore">
+          <div class="timeline-time">15:30 - 18:00</div>
+          <div class="timeline-title"><a href="https://www.google.com/maps/search/?api=1&query=Centro+Storico+Alghero" target="_blank" class="map-link">Старый город (Centro Storico)</a></div>
+          <div class="timeline-desc">Средневековый город с каталонской готикой. Мощеные улочки, <a href="https://www.google.com/maps/search/?api=1&query=Cattedrale+di+Santa+Maria+Alghero" target="_blank" class="map-link">собор Санта-Мария</a> с разноцветной колокольней из майолики, коралловые лавки. Альгеро называют "Коралловая Ривьера"</div>
+        </div>
+        <div class="timeline-item food">
+          <div class="timeline-time">18:00 - 19:30</div>
+          <div class="timeline-title">Закат на <a href="https://www.google.com/maps/search/?api=1&query=Bastioni+Marco+Polo+Alghero" target="_blank" class="map-link">бастионах</a></div>
+          <div class="timeline-desc">Bastioni Marco Polo - старые морские стены, смотрящие на запад. Аперитив со Spritz или местным Vermentino в <a href="https://www.google.com/maps/search/?api=1&query=Cafe+Latino+Alghero+bastioni" target="_blank" class="map-link">Cafe Latino</a> или <a href="https://www.google.com/maps/search/?api=1&query=Angedras+Restaurant+Alghero" target="_blank" class="map-link">Angedras</a>, глядя как солнце садится за <a href="https://www.google.com/maps/search/?api=1&query=Capo+Caccia+Alghero" target="_blank" class="map-link">Capo Caccia</a>. Самое романтичное место в городе</div>
+        </div>
+        <div class="timeline-item food">
+          <div class="timeline-time">20:00</div>
+          <div class="timeline-title">Ужин в <a href="https://www.google.com/maps/search/?api=1&query=Al+Tuguri+Alghero" target="_blank" class="map-link">Al Tuguri</a></div>
+          <div class="timeline-desc">Камерный ресторан с 1973 года, всего 24 места. Креативная сардинская кухня с морепродуктами. Бронировать заранее! Попробуйте aragosta alla catalana - лобстер с томатом и луком</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-content" id="sardinia-day-2">
+      <div class="day-header">
+        <div class="day-number">02</div>
+        <div class="day-meta">
+          <div class="day-title">Гроты, руины и море</div>
+          <div class="day-date">Среда, 7 мая</div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item explore">
+          <div class="timeline-time">09:00 - 12:00</div>
+          <div class="timeline-title"><a href="https://www.google.com/maps/search/?api=1&query=Grotta+di+Nettuno+Alghero" target="_blank" class="map-link">Грот Нептуна</a> и <a href="https://www.google.com/maps/search/?api=1&query=Capo+Caccia+Alghero" target="_blank" class="map-link">Capo Caccia</a></div>
+          <div class="timeline-desc">25 минут на машине до впечатляющего известнякового мыса. На лодке из <a href="https://www.google.com/maps/search/?api=1&query=Porto+di+Alghero" target="_blank" class="map-link">порта Альгеро</a> (30 мин, ~15-20 EUR туда-обратно) или спуститься по 654 ступеням. Внутри - сталактитовая пещера. Вход: 18 EUR. Виды с обрыва сносят голову</div>
+        </div>
+        <div class="timeline-item explore">
+          <div class="timeline-time">12:30</div>
+          <div class="timeline-title"><a href="https://www.google.com/maps/search/?api=1&query=Nuraghe+Palmavera+Alghero" target="_blank" class="map-link">Nuraghe Palmavera</a></div>
+          <div class="timeline-desc">Короткая остановка по дороге обратно - каменные башни и деревня возрастом 3000 лет. Кусочек загадочной древней цивилизации Сардинии, в 10 минутах от пляжа</div>
+        </div>
+        <div class="timeline-item food">
+          <div class="timeline-time">13:00</div>
+          <div class="timeline-title">Обед на ходу</div>
+          <div class="timeline-desc">Перекусить в городе или в пляжном баре на побережье</div>
+        </div>
+        <div class="timeline-item explore">
+          <div class="timeline-time">14:30 - 17:30</div>
+          <div class="timeline-title">Пляж</div>
+          <div class="timeline-desc"><a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Le+Bombarde+Alghero" target="_blank" class="map-link">Le Bombarde</a> или <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+del+Mugoni+Alghero" target="_blank" class="map-link">Mugoni</a> - кристально чистая вода, песчаный берег. Вода в начале мая бодрит (~18°C), но купаться можно. Берите полотенца - лидо еще не работают до середины июня</div>
+        </div>
+        <div class="timeline-item food">
+          <div class="timeline-time">19:30</div>
+          <div class="timeline-title">Ужин в <a href="https://www.google.com/maps/search/?api=1&query=Mabrouk+Restaurant+Alghero" target="_blank" class="map-link">Mabrouk</a></div>
+          <div class="timeline-desc">Только рыба, меню меняется каждый день в зависимости от улова. Фиксированное меню 40-55 EUR, все включено. Или <a href="https://www.google.com/maps/search/?api=1&query=Trattoria+Lo+Romani+Alghero" target="_blank" class="map-link">Trattoria Lo Romani</a> - равиоли с креветками и боттаргой</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="day-content" id="sardinia-day-3">
+      <div class="day-header">
+        <div class="day-number">03</div>
+        <div class="day-meta">
+          <div class="day-title">Последнее утро и перелет</div>
+          <div class="day-date">Четверг, 8 мая</div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item explore">
+          <div class="timeline-time">08:00 - 09:30</div>
+          <div class="timeline-title">Утренняя прогулка на <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Maria+Pia+Alghero" target="_blank" class="map-link">пляже Maria Pia</a></div>
+          <div class="timeline-desc">Белый песок в сосновом лесу, 20 минут пешком от центра. Идеально для спокойного утра</div>
+        </div>
+        <div class="timeline-item food">
+          <div class="timeline-time">09:30</div>
+          <div class="timeline-title">Кофе и seadas</div>
+          <div class="timeline-desc">Культовая сардинская выпечка - жареное тесто с сыром внутри, политое медом. Лучшее прощание с островом</div>
+        </div>
+        <div class="timeline-item stay">
+          <div class="timeline-time">10:00</div>
+          <div class="timeline-title">Выезд из Robely Rooms</div>
+        </div>
+        <div class="timeline-item explore">
+          <div class="timeline-time">10:30 - 17:30</div>
+          <div class="timeline-title">Свободный день с машиной</div>
+          <div class="timeline-desc">Машина до 18:30! Можно съездить в <a href="https://www.google.com/maps/search/?api=1&query=Baia+di+Porto+Conte+Alghero" target="_blank" class="map-link">бухту Porto Conte</a> на последний заплыв, вернуться в старый город или проехать по побережью на юг. Не забудьте заправиться перед сдачей</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">18:30</div>
+          <div class="timeline-title">Сдать машину</div>
+        </div>
+        <div class="timeline-item flight">
+          <div class="timeline-time">20:10 - 21:25</div>
+          <div class="timeline-title">Перелет Альгеро - Неаполь</div>
+          <div class="timeline-desc">Короткий вечерний перелет на материк. Впереди - совсем другая Италия</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beaches -->
+    <div class="day-content" id="sardinia-day-beaches">
+      <h3 class="section-title" style="padding-top: 2rem;">Пляжи рядом с Альгеро</h3>
+      <div class="recs">
+        <div class="rec-card">
+          <span class="rec-tag beach">5 мин</span>
+          <h4><a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Maria+Pia+Alghero" target="_blank" class="map-link">Maria Pia</a></h4>
+          <p>Белый песок, тень от сосен. Самый ближний и один из самых красивых. Можно дойти пешком</p>
+        </div>
+        <div class="rec-card">
+          <span class="rec-tag beach">15 мин</span>
+          <h4><a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Le+Bombarde+Alghero" target="_blank" class="map-link">Le Bombarde</a></h4>
+          <p>Кристально чистая вода, самый популярный пляж. Есть инфраструктура рядом</p>
+        </div>
+        <div class="rec-card">
+          <span class="rec-tag beach">15 мин</span>
+          <h4><a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+del+Mugoni+Alghero" target="_blank" class="map-link">Mugoni</a></h4>
+          <p>Тише, широкая песчаная полоса, спокойная вода. Для ленивого послеобеденного отдыха</p>
+        </div>
+        <div class="rec-card">
+          <span class="rec-tag beach">20 мин</span>
+          <h4><a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Poglina+Alghero" target="_blank" class="map-link">Cala Speranza (Poglina)</a></h4>
+          <p>Широкий, песчаный, расслабленный. Меньше народу, чем на Le Bombarde</p>
+        </div>
+        <div class="rec-card">
+          <span class="rec-tag beach">30 мин</span>
+          <h4><a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Porto+Ferro+Sardinia" target="_blank" class="map-link">Porto Ferro</a></h4>
+          <p>Дикий и пустой, драматичный пейзаж. Может быть ветрено (мистраль)</p>
+        </div>
+        <div class="rec-card">
+          <span class="rec-tag beach">60 мин</span>
+          <h4><a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+La+Pelosa+Stintino" target="_blank" class="map-link">La Pelosa (Stintino)</a></h4>
+          <p>Самый знаменитый пляж северо-западной Сардинии, как Карибы. Далековато, но того стоит, если есть время</p>
+        </div>
+      </div>
+      <p style="font-size: 0.8rem; color: var(--warm-gray); margin-top: 1rem; font-style: italic;">В начале мая лидо еще не работают. Берите свои полотенца. Вода ~18°C - бодрит, но купаться можно!</p>
+    </div>
+
+    <!-- Top 10 -->
+    <div class="day-content" id="sardinia-day-top">
+      <h3 class="section-title" style="padding-top: 2rem;">Топ-10: что делать на Сардинии</h3>
+      <p style="font-size: 0.82rem; color: var(--warm-gray); margin-bottom: 1rem;">Ранжировано по впечатлениям. Выбирайте то, что ближе вам - все проверено</p>
+
+      <ul class="top-list">
+        <li class="top-item">
+          <div class="top-rank">1</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=Bastioni+Marco+Polo+Alghero" target="_blank" class="map-link">Закат на бастионах Альгеро</a></span>
+              <span class="top-score score-must">must do</span>
+            </div>
+            <div class="top-why">Старые морские стены, обращенные на запад, прямо на Capo Caccia. Spritz или Vermentino на руках, солнце тонет в море. Самое романтичное место в городе - бесплатно и незабываемо</div>
+            <div class="top-meta">
+              <span class="top-tag">бесплатно</span>
+              <span class="top-tag">~1.5 часа</span>
+              <span class="top-tag">романтика</span>
+            </div>
+          </div>
+        </li>
+        <li class="top-item">
+          <div class="top-rank">2</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=Bosa+Sardinia" target="_blank" class="map-link">Поездка в Бозу по прибрежной SP49</a></span>
+              <span class="top-score score-must">must do</span>
+            </div>
+            <div class="top-why">Одна из красивейших дорог Италии: скалы, бухты, бирюза с одной стороны, дикие обрывы с другой. Сама Боза - разноцветные дома на холме, замок XII века, река Темо. Единственная в Сардинии деревня с судоходной рекой. По дороге остановиться на пляже Cala Burantinu</div>
+            <div class="top-meta">
+              <span class="top-tag">~50 мин от Альгеро</span>
+              <span class="top-tag">полдня - целый день</span>
+              <span class="top-tag">на машине</span>
+            </div>
+          </div>
+        </li>
+        <li class="top-item">
+          <div class="top-rank">3</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=Grotta+di+Nettuno+Alghero" target="_blank" class="map-link">Грот Нептуна + Capo Caccia</a></span>
+              <span class="top-score score-must">must do</span>
+            </div>
+            <div class="top-why">Сталактитовая пещера внутри гигантского мыса. На лодке из порта (30 мин, ~15-20 EUR) или 654 ступени вниз по скале. Виды с обрыва сносят голову. Вход в грот 18 EUR</div>
+            <div class="top-meta">
+              <span class="top-tag">18 EUR вход</span>
+              <span class="top-tag">~3 часа</span>
+              <span class="top-tag">природа</span>
+            </div>
+          </div>
+        </li>
+        <li class="top-item">
+          <div class="top-rank">4</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Le+Bombarde+Alghero" target="_blank" class="map-link">Пляж Le Bombarde</a> или <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+del+Mugoni+Alghero" target="_blank" class="map-link">Mugoni</a></span>
+              <span class="top-score score-high">9/10</span>
+            </div>
+            <div class="top-why">Кристально чистая бирюзовая вода, белый песок. Le Bombarde популярнее, Mugoni тише и шире. В мае - почти пустые, вода бодрит (~18°C), но купаться можно</div>
+            <div class="top-meta">
+              <span class="top-tag">15 мин на машине</span>
+              <span class="top-tag">бесплатно</span>
+              <span class="top-tag">пляж</span>
+            </div>
+          </div>
+        </li>
+        <li class="top-item">
+          <div class="top-rank">5</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=Al+Tuguri+Alghero" target="_blank" class="map-link">Ужин в Al Tuguri</a></span>
+              <span class="top-score score-high">9/10</span>
+            </div>
+            <div class="top-why">Всего 24 места, работает с 1973 года. Креативные сардинские морепродукты. Aragosta alla catalana - лобстер с томатом. Бронировать за 2-3 дня!</div>
+            <div class="top-meta">
+              <span class="top-tag">бронировать</span>
+              <span class="top-tag">~40-60 EUR/чел</span>
+              <span class="top-tag">еда</span>
+            </div>
+          </div>
+        </li>
+        <li class="top-item">
+          <div class="top-rank">6</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=Centro+Storico+Alghero" target="_blank" class="map-link">Старый город Альгеро</a></span>
+              <span class="top-score score-high">8/10</span>
+            </div>
+            <div class="top-why">Каталонская готика, мощеные улочки, коралловые лавки. Альгеро называют "Маленькая Барселона" - здесь до сих пор говорят на каталанском диалекте. Собор Санта-Мария с майоликовой колокольней</div>
+            <div class="top-meta">
+              <span class="top-tag">бесплатно</span>
+              <span class="top-tag">~2-3 часа</span>
+              <span class="top-tag">прогулка</span>
+            </div>
+          </div>
+        </li>
+        <li class="top-item">
+          <div class="top-rank">7</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=Castello+Malaspina+Bosa" target="_blank" class="map-link">Замок Маласпина в Бозе</a></span>
+              <span class="top-score score-good">8/10</span>
+            </div>
+            <div class="top-why">XII век, на вершине холма над городом. Фрески XIV века в капелле, панорама на реку Темо, разноцветные крыши и побережье. Попробуйте местное вино Malvasia di Bosa - больше нигде не найдете</div>
+            <div class="top-meta">
+              <span class="top-tag">в связке с Бозой</span>
+              <span class="top-tag">~1 час</span>
+              <span class="top-tag">история</span>
+            </div>
+          </div>
+        </li>
+        <li class="top-item">
+          <div class="top-rank">8</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=Nuraghe+Palmavera+Alghero" target="_blank" class="map-link">Nuraghe Palmavera</a></span>
+              <span class="top-score score-good">7/10</span>
+            </div>
+            <div class="top-why">Каменные башни и деревня возрастом 3000 лет. Загадочная нурагическая цивилизация Сардинии. Быстрая остановка по дороге на Capo Caccia, 10 мин от пляжа</div>
+            <div class="top-meta">
+              <span class="top-tag">по дороге</span>
+              <span class="top-tag">~30-40 мин</span>
+              <span class="top-tag">история</span>
+            </div>
+          </div>
+        </li>
+        <li class="top-item">
+          <div class="top-rank">9</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+La+Pelosa+Stintino" target="_blank" class="map-link">La Pelosa (Stintino)</a></span>
+              <span class="top-score score-nice">7/10</span>
+            </div>
+            <div class="top-why">Самый знаменитый пляж северо-западной Сардинии, как Карибы: мелкая бирюза, белый песок, башня на островке. Далековато (60 мин), но если есть время - того стоит</div>
+            <div class="top-meta">
+              <span class="top-tag">60 мин на машине</span>
+              <span class="top-tag">целый день</span>
+              <span class="top-tag">пляж</span>
+            </div>
+          </div>
+        </li>
+        <li class="top-item">
+          <div class="top-rank">10</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=Baia+di+Porto+Conte+Alghero" target="_blank" class="map-link">Бухта Porto Conte</a></span>
+              <span class="top-score score-nice">7/10</span>
+            </div>
+            <div class="top-why">Тихая бухта с кристальной водой, защищенная от ветра. Римляне называли ее "Portus Nympharum" - порт нимф. Хороший вариант для последнего утреннего заплыва перед отъездом</div>
+            <div class="top-meta">
+              <span class="top-tag">20 мин на машине</span>
+              <span class="top-tag">~2 часа</span>
+              <span class="top-tag">природа</span>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: NAPLES                                                   -->
+<!-- ============================================================ -->
+<div class="page" id="page-naples">
+
+  <div class="part-header naples">
+    <h2>Неаполь и Позиллипо</h2>
+    <p class="part-dates">8 - 11 мая 2026</p>
+    <p class="part-tagline">Пицца, руины, виды и хаос</p>
+  </div>
+
+  <div class="day-tabs" id="naples-tabs">
+    <button class="day-tab active" onclick="showDay('naples', 1, this)">8 мая - Прилет</button>
+    <button class="day-tab" onclick="showDay('naples', 2, this)">9 мая - Центр</button>
+    <button class="day-tab" onclick="showDay('naples', 3, this)">10 мая - Помпеи/Море</button>
+    <button class="day-tab" onclick="showDay('naples', 4, this)">11 мая - Домой</button>
+    <button class="day-tab" onclick="showDay('naples', 'views', this)">Смотровые</button>
+    <button class="day-tab" onclick="showDay('naples', 'top', this)">Топ-10</button>
+  </div>
+
+  <div class="section">
+
+    <!-- Day N1 - arrival -->
+    <div class="day-content active" id="naples-day-1">
+      <div class="day-header">
+        <div class="day-number">03</div>
+        <div class="day-meta">
+          <div class="day-title">Прилет в Неаполь</div>
+          <div class="day-date">Четверг, 8 мая - вечер</div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item flight">
+          <div class="timeline-time">21:25</div>
+          <div class="timeline-title">Посадка в <a href="https://www.google.com/maps/search/?api=1&query=Naples+International+Airport" target="_blank" class="map-link">Неаполе</a></div>
+          <div class="timeline-desc">Такси до Позиллипо (попросите tariffa predeterminata - фиксированный тариф). Только официальные белые такси</div>
+        </div>
+        <div class="timeline-item stay">
+          <div class="timeline-time">22:00</div>
+          <div class="timeline-title">Заселение в <a href="https://www.google.com/maps/search/?api=1&query=Primo+Piano+Posillipo+Via+Posillipo+299+Naples" target="_blank" class="map-link">Primo Piano Posillipo</a></div>
+          <div class="timeline-desc">Via Posillipo 299 - на холме с видом на море. <a href="https://www.google.com/maps/search/?api=1&query=Palazzo+Donn'Anna+Naples" target="_blank" class="map-link">Palazzo Donn'Anna</a> в 6 минутах пешком</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">Поздний вечер</div>
+          <div class="timeline-title">Отдых</div>
+          <div class="timeline-desc">Долгий день перелетов. Если голодны - перекусить в ближайшем баре. Завтра начинается настоящий Неаполь</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day N2 - city center -->
+    <div class="day-content" id="naples-day-2">
+      <div class="day-header">
+        <div class="day-number">04</div>
+        <div class="day-meta">
+          <div class="day-title">Сердце Неаполя</div>
+          <div class="day-date">Пятница, 9 мая</div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-time">09:00</div>
+          <div class="timeline-title">Автобус 140 до <a href="https://www.google.com/maps/search/?api=1&query=Mergellina+Naples" target="_blank" class="map-link">Мерджеллины</a>, потом метро</div>
+          <div class="timeline-desc">Автобус 140 идет вдоль Via Posillipo - ваша главная связь с центром. Дневной проездной ~4.50 EUR</div>
+        </div>
+        <div class="timeline-item explore">
+          <div class="timeline-time">09:30 - 11:30</div>
+          <div class="timeline-title"><a href="https://www.google.com/maps/search/?api=1&query=Museo+Archeologico+Nazionale+di+Napoli" target="_blank" class="map-link">MANN - Археологический музей</a></div>
+          <div class="timeline-desc">Лучшая в мире коллекция римских артефактов. Мозаики из Помпей, скульптуры Фарнезе, Секретный кабинет. Даже если не поедете в Помпеи - это must see</div>
+        </div>
+        <div class="timeline-item explore">
+          <div class="timeline-time">11:30 - 14:00</div>
+          <div class="timeline-title"><a href="https://www.google.com/maps/search/?api=1&query=Spaccanapoli+Naples" target="_blank" class="map-link">Спакканаполи</a> и Centro Storico</div>
+          <div class="timeline-desc">Древняя улица, рассекающая старый город. <a href="https://www.google.com/maps/search/?api=1&query=Piazza+del+Gesu+Nuovo+Naples" target="_blank" class="map-link">Piazza del Gesu Nuovo</a>, <a href="https://www.google.com/maps/search/?api=1&query=Chiostro+di+Santa+Chiara+Naples" target="_blank" class="map-link">клуатр Санта-Кьяра</a> (сад с плиткой из майолики), <a href="https://www.google.com/maps/search/?api=1&query=Via+San+Gregorio+Armeno+Naples" target="_blank" class="map-link">Via San Gregorio Armeno</a> (мастерские рождественских вертепов). Красивый хаос</div>
+        </div>
+        <div class="timeline-item food">
+          <div class="timeline-time">12:00</div>
+          <div class="timeline-title">Пицца в <a href="https://www.google.com/maps/search/?api=1&query=L'Antica+Pizzeria+da+Michele+Naples" target="_blank" class="map-link">Da Michele</a> или <a href="https://www.google.com/maps/search/?api=1&query=Sorbillo+Via+dei+Tribunali+Naples" target="_blank" class="map-link">Sorbillo</a></div>
+          <div class="timeline-desc">Приходите к открытию (11:30), чтобы обойти очередь. Da Michele: только Маргарита или Маринара, ~5 EUR. Совершенство. Sorbillo: огромная тонкая "колесо". Обе - легенды</div>
+        </div>
+        <div class="timeline-item explore">
+          <div class="timeline-time">14:30 - 16:00</div>
+          <div class="timeline-title"><a href="https://www.google.com/maps/search/?api=1&query=Castel+dell'Ovo+Naples" target="_blank" class="map-link">Castel dell'Ovo</a></div>
+          <div class="timeline-desc">Старейший замок Неаполя на крохотном острове. Вход свободный, с крепостных стен - Везувий за городом</div>
+        </div>
+        <div class="timeline-item explore">
+          <div class="timeline-time">16:00 - 18:00</div>
+          <div class="timeline-title"><a href="https://www.google.com/maps/search/?api=1&query=Lungomare+Caracciolo+Naples" target="_blank" class="map-link">Лунгомаре Караччоло</a></div>
+          <div class="timeline-desc">Набережная в золотой час. Везувий на фоне, джелато в руке. Идти в сторону Мерджеллины</div>
+        </div>
+        <div class="timeline-item food">
+          <div class="timeline-time">18:30</div>
+          <div class="timeline-title">Закат в <a href="https://www.google.com/maps/search/?api=1&query=Marechiaro+Naples" target="_blank" class="map-link">Маречьяро</a></div>
+          <div class="timeline-desc">Крошечная рыбацкая деревня под Позиллипо. Цветные лодки, бугенвиллия, вода у самых ног. Самый романтичный уголок Неаполя</div>
+        </div>
+        <div class="timeline-item food">
+          <div class="timeline-time">20:00</div>
+          <div class="timeline-title">Ужин в <a href="https://www.google.com/maps/search/?api=1&query=Ristorante+A+Fenestella+Marechiaro+Naples" target="_blank" class="map-link">'A Fenestella</a></div>
+          <div class="timeline-desc">Морепродукты на террасе у воды в Маречьяро. Бронировать! Или <a href="https://www.google.com/maps/search/?api=1&query=Il+Miracolo+dei+Pesci+Posillipo+Naples" target="_blank" class="map-link">Il Miracolo dei Pesci</a> - буквально на сваях над морем</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day N3 - options -->
+    <div class="day-content" id="naples-day-3">
+      <div class="day-header">
+        <div class="day-number">05</div>
+        <div class="day-meta">
+          <div class="day-title">Помпеи или море Позиллипо</div>
+          <div class="day-date">Суббота, 10 мая</div>
+        </div>
+      </div>
+
+      <p style="font-size: 0.88rem; color: var(--warm-gray); margin-bottom: 1.2rem; font-style: italic;">Выберите один из вариантов - оба потрясающие</p>
+
+      <div class="option-toggle">
+        <button class="option-btn active" onclick="showOption('naples3', 'a', this)">
+          <span class="option-label">Вариант A: Помпеи</span>
+          <span class="option-sub">история + руины</span>
+        </button>
+        <button class="option-btn" onclick="showOption('naples3', 'b', this)">
+          <span class="option-label">Вариант B: Позиллипо</span>
+          <span class="option-sub">море + расслабон</span>
+        </button>
+      </div>
+
+      <!-- Option A -->
+      <div class="option-content active" id="naples3-option-a">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-time">08:30</div>
+            <div class="timeline-title">Поезд Circumvesuviana</div>
+            <div class="timeline-desc"><a href="https://www.google.com/maps/search/?api=1&query=Napoli+Piazza+Garibaldi+Station" target="_blank" class="map-link">Napoli Garibaldi</a> - <a href="https://www.google.com/maps/search/?api=1&query=Pompei+Scavi+Station" target="_blank" class="map-link">Pompei Scavi</a>, ~40 мин, ~4 EUR. Билеты онлайн заранее - skip the line</div>
+          </div>
+          <div class="timeline-item explore">
+            <div class="timeline-time">09:30 - 13:30</div>
+            <div class="timeline-title"><a href="https://www.google.com/maps/search/?api=1&query=Scavi+di+Pompei" target="_blank" class="map-link">Помпеи</a></div>
+            <div class="timeline-desc">Форум, Дом Фавна, Вилла Мистерий, амфитеатр, гипсовые слепки людей. Замороженный момент 79 года. Если вчера были в MANN - все обретет смысл</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">14:00</div>
+            <div class="timeline-title">Поезд обратно</div>
+          </div>
+          <div class="timeline-item explore">
+            <div class="timeline-time">17:30</div>
+            <div class="timeline-title">Закат в <a href="https://www.google.com/maps/search/?api=1&query=Parco+Virgiliano+Naples" target="_blank" class="map-link">Parco Virgiliano</a></div>
+            <div class="timeline-desc">ГЛАВНАЯ смотровая площадка. 360 градусов: Капри, Искья, Везувий. Бесплатно. Приходите за час до заката</div>
+          </div>
+          <div class="timeline-item food">
+            <div class="timeline-time">20:00</div>
+            <div class="timeline-title">Прощальный ужин</div>
+            <div class="timeline-desc"><a href="https://www.google.com/maps/search/?api=1&query=Diego+Vitagliano+Pizzeria+Santa+Lucia+Naples" target="_blank" class="map-link">Diego Vitagliano</a> (Santa Lucia) - пицца #1 в мире. Или <a href="https://www.google.com/maps/search/?api=1&query=Palazzo+Petrucci+Via+Posillipo+Naples" target="_blank" class="map-link">Palazzo Petrucci</a> (Via Posillipo 16C) - мишленовский уровень</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Option B -->
+      <div class="option-content" id="naples3-option-b">
+        <div class="timeline">
+          <div class="timeline-item explore">
+            <div class="timeline-time">09:30</div>
+            <div class="timeline-title"><a href="https://www.google.com/maps/search/?api=1&query=Parco+Archeologico+del+Pausilypon+Naples" target="_blank" class="map-link">Археологический парк Pausilypon</a></div>
+            <div class="timeline-desc">Римская вилла, к которой ведет 770-метровый туннель в скале (<a href="https://www.google.com/maps/search/?api=1&query=Grotta+di+Seiano+Naples" target="_blank" class="map-link">Grotta di Seiano</a>). Только с гидом - бронировать заранее. Ощущение другого мира</div>
+          </div>
+          <div class="timeline-item explore">
+            <div class="timeline-time">12:00 - 15:00</div>
+            <div class="timeline-title">Пляж <a href="https://www.google.com/maps/search/?api=1&query=Parco+Sommerso+di+Gaiola+Naples" target="_blank" class="map-link">Gaiola</a> и купание</div>
+            <div class="timeline-desc">Бирюзовая вода, подводный археологический парк, руины римской виллы. Снорклинг или каяк. Или <a href="https://www.google.com/maps/search/?api=1&query=Bagno+Elena+Posillipo+Naples" target="_blank" class="map-link">Bagno Elena</a> рядом</div>
+          </div>
+          <div class="timeline-item explore">
+            <div class="timeline-time">16:00</div>
+            <div class="timeline-title">Район <a href="https://www.google.com/maps/search/?api=1&query=Chiaia+Naples" target="_blank" class="map-link">Chiaia</a> или <a href="https://www.google.com/maps/search/?api=1&query=Vomero+Naples" target="_blank" class="map-link">Vomero</a></div>
+            <div class="timeline-desc">Chiaia - модные магазины и кафе. Или фуникулер в Вомеро на виды из <a href="https://www.google.com/maps/search/?api=1&query=Castel+Sant'Elmo+Naples" target="_blank" class="map-link">Castel Sant'Elmo</a></div>
+          </div>
+          <div class="timeline-item explore">
+            <div class="timeline-time">17:30</div>
+            <div class="timeline-title">Закат в <a href="https://www.google.com/maps/search/?api=1&query=Parco+Virgiliano+Naples" target="_blank" class="map-link">Parco Virgiliano</a></div>
+            <div class="timeline-desc">Не пропустите, какой бы вариант ни выбрали</div>
+          </div>
+          <div class="timeline-item food">
+            <div class="timeline-time">20:00</div>
+            <div class="timeline-title">Последний ужин в <a href="https://www.google.com/maps/search/?api=1&query=Marechiaro+Naples" target="_blank" class="map-link">Маречьяро</a></div>
+            <div class="timeline-desc">Еще один вечер у воды. Захочется вернуться</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day N4 - departure -->
+    <div class="day-content" id="naples-day-4">
+      <div class="day-header">
+        <div class="day-number">06</div>
+        <div class="day-meta">
+          <div class="day-title">Последнее утро и домой</div>
+          <div class="day-date">Воскресенье, 11 мая</div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item food">
+          <div class="timeline-time">08:00</div>
+          <div class="timeline-title">Кофе и сфольятелла</div>
+          <div class="timeline-desc">Культовая неаполитанская выпечка. Riccia (хрустящая) или frolla (мягкая) - попробуйте обе. Эспрессо у стойки, стоя, как местный</div>
+        </div>
+        <div class="timeline-item explore">
+          <div class="timeline-time">08:30 - 09:30</div>
+          <div class="timeline-title">Утренняя прогулка по <a href="https://www.google.com/maps/search/?api=1&query=Via+Posillipo+Naples" target="_blank" class="map-link">Via Posillipo</a></div>
+          <div class="timeline-desc">Последний взгляд на залив, <a href="https://www.google.com/maps/search/?api=1&query=Palazzo+Donn'Anna+Naples" target="_blank" class="map-link">Palazzo Donn'Anna</a> со стороны воды, утренний свет на Везувии</div>
+        </div>
+        <div class="timeline-item stay">
+          <div class="timeline-time">10:00</div>
+          <div class="timeline-title">Выезд</div>
+        </div>
+        <div class="timeline-item explore">
+          <div class="timeline-time">10:30 - 15:00</div>
+          <div class="timeline-title">Что не успели</div>
+          <div class="timeline-desc">Вернуться в centro storico, сувениры на <a href="https://www.google.com/maps/search/?api=1&query=Via+San+Gregorio+Armeno+Naples" target="_blank" class="map-link">Via San Gregorio Armeno</a>, еще одна пицца, или просто сесть на <a href="https://www.google.com/maps/search/?api=1&query=Lungomare+Caracciolo+Naples" target="_blank" class="map-link">Лунгомаре</a> с джелато. Багаж можно оставить в камере хранения на <a href="https://www.google.com/maps/search/?api=1&query=Napoli+Centrale+Station" target="_blank" class="map-link">Stazione Centrale</a></div>
+        </div>
+        <div class="timeline-item flight">
+          <div class="timeline-time">17:30 - 19:50</div>
+          <div class="timeline-title">Перелет <a href="https://www.google.com/maps/search/?api=1&query=Naples+International+Airport" target="_blank" class="map-link">Неаполь</a> - Варшава</div>
+          <div class="timeline-desc">NAP - WAW Chopin. В аэропорт к ~15:00. Arrivederci, Napoli</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Views -->
+    <div class="day-content" id="naples-day-views">
+      <h3 class="section-title" style="padding-top: 2rem;">Романтика и смотровые</h3>
+      <div class="recs">
+        <div class="rec-card">
+          <span class="rec-tag view">Закат #1</span>
+          <h4><a href="https://www.google.com/maps/search/?api=1&query=Parco+Virgiliano+Naples" target="_blank" class="map-link">Parco Virgiliano</a></h4>
+          <p>Панорама 360°. Капри, Искья, Везувий - все одновременно. Бесплатно. Лучшая точка в городе</p>
+        </div>
+        <div class="rec-card">
+          <span class="rec-tag view">Романтика</span>
+          <h4><a href="https://www.google.com/maps/search/?api=1&query=Marechiaro+Naples" target="_blank" class="map-link">Маречьяро</a></h4>
+          <p>Рыбацкая деревушка, цветные лодки, бугенвиллия. Ужин у воды на закате</p>
+        </div>
+        <div class="rec-card">
+          <span class="rec-tag view">Золотой час</span>
+          <h4><a href="https://www.google.com/maps/search/?api=1&query=Lungomare+Caracciolo+Naples" target="_blank" class="map-link">Lungomare Caracciolo</a></h4>
+          <p>Набережная в закатном свете. Везувий на фоне, джелато в руке</p>
+        </div>
+        <div class="rec-card">
+          <span class="rec-tag view">С воды</span>
+          <h4><a href="https://www.google.com/maps/search/?api=1&query=Porto+di+Mergellina+Naples" target="_blank" class="map-link">Лодочный тур на закате</a></h4>
+          <p>Из Мерджеллины вдоль берега Позиллипо. Аперитив на борту. 60-90 EUR/чел</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top 10 Naples -->
+    <div class="day-content" id="naples-day-top">
+      <h3 class="section-title" style="padding-top: 2rem;">Топ-10: что делать в Неаполе</h3>
+      <p style="font-size: 0.82rem; color: var(--warm-gray); margin-bottom: 1rem;">Ранжировано по впечатлениям. Выбирайте то, что ближе вам</p>
+
+      <ul class="top-list">
+        <li class="top-item">
+          <div class="top-rank">1</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=Parco+Virgiliano+Naples" target="_blank" class="map-link">Закат в Parco Virgiliano</a></span>
+              <span class="top-score score-must">must do</span>
+            </div>
+            <div class="top-why">360 градусов: Капри, Искья, Низида, Везувий - все разом. Бесплатно. Лучшая смотровая площадка в Неаполе, а может и во всей Италии. Приходите за час до заката</div>
+            <div class="top-meta">
+              <span class="top-tag">бесплатно</span>
+              <span class="top-tag">~1 час</span>
+              <span class="top-tag">виды</span>
+            </div>
+          </div>
+        </li>
+        <li class="top-item">
+          <div class="top-rank">2</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=L'Antica+Pizzeria+da+Michele+Naples" target="_blank" class="map-link">Пицца в Da Michele</a></span>
+              <span class="top-score score-must">must do</span>
+            </div>
+            <div class="top-why">Только Маргарита или Маринара. ~5 EUR. Священный храм пиццы с 1870 года. Приходить к открытию (11:00), чтобы обойти очередь. Это реально меняет отношение к пицце навсегда</div>
+            <div class="top-meta">
+              <span class="top-tag">~5 EUR</span>
+              <span class="top-tag">очередь 15-40 мин</span>
+              <span class="top-tag">еда</span>
+            </div>
+          </div>
+        </li>
+        <li class="top-item">
+          <div class="top-rank">3</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=Marechiaro+Naples" target="_blank" class="map-link">Вечер в Маречьяро</a></span>
+              <span class="top-score score-must">must do</span>
+            </div>
+            <div class="top-why">Крошечная рыбацкая деревня под Позиллипо. Цветные лодки, бугенвиллия, ужин у самой воды на закате. Самый романтичный уголок Неаполя. Ресторан 'A Fenestella прямо на воде - бронировать</div>
+            <div class="top-meta">
+              <span class="top-tag">рядом с отелем</span>
+              <span class="top-tag">вечер</span>
+              <span class="top-tag">романтика</span>
+            </div>
+          </div>
+        </li>
+        <li class="top-item">
+          <div class="top-rank">4</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=Museo+Archeologico+Nazionale+di+Napoli" target="_blank" class="map-link">MANN - Археологический музей</a></span>
+              <span class="top-score score-must">must do</span>
+            </div>
+            <div class="top-why">Лучшая в мире коллекция римских артефактов. Мозаики из Помпей, скульптуры Фарнезе, Секретный кабинет (эротика из Помпей). Если идете в Помпеи - сюда обязательно сначала</div>
+            <div class="top-meta">
+              <span class="top-tag">~15 EUR</span>
+              <span class="top-tag">2-3 часа</span>
+              <span class="top-tag">музей</span>
+            </div>
+          </div>
+        </li>
+        <li class="top-item">
+          <div class="top-rank">5</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=Scavi+di+Pompei" target="_blank" class="map-link">Помпеи</a></span>
+              <span class="top-score score-high">9/10</span>
+            </div>
+            <div class="top-why">Замороженный момент 79 года. Форум, дома, фрески, амфитеатр, гипсовые слепки людей. Circumvesuviana от Garibaldi, ~40 мин. Если интересна история - это одно из самых мощных мест на земле. Занимает целый день</div>
+            <div class="top-meta">
+              <span class="top-tag">~4 EUR поезд + ~18 EUR вход</span>
+              <span class="top-tag">целый день</span>
+              <span class="top-tag">история</span>
+            </div>
+          </div>
+        </li>
+        <li class="top-item">
+          <div class="top-rank">6</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=Spaccanapoli+Naples" target="_blank" class="map-link">Спакканаполи + Санта-Кьяра</a></span>
+              <span class="top-score score-high">9/10</span>
+            </div>
+            <div class="top-why">Древняя улица, рассекающая старый город пополам. Красивый хаос: церкви, мастерские вертепов, уличная еда. Зайдите в клуатр Санта-Кьяра - сад с плиткой из майолики, неожиданный оазис тишины</div>
+            <div class="top-meta">
+              <span class="top-tag">бесплатно (клуатр ~6 EUR)</span>
+              <span class="top-tag">2-3 часа</span>
+              <span class="top-tag">прогулка</span>
+            </div>
+          </div>
+        </li>
+        <li class="top-item">
+          <div class="top-rank">7</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=Lungomare+Caracciolo+Naples" target="_blank" class="map-link">Лунгомаре + Castel dell'Ovo</a></span>
+              <span class="top-score score-high">8/10</span>
+            </div>
+            <div class="top-why">Набережная в золотой час - Везувий светится на фоне, джелато в руке. Castel dell'Ovo - старейший замок на крохотном острове, вход свободный. Гулять от замка до Мерджеллины</div>
+            <div class="top-meta">
+              <span class="top-tag">бесплатно</span>
+              <span class="top-tag">2-3 часа</span>
+              <span class="top-tag">прогулка</span>
+            </div>
+          </div>
+        </li>
+        <li class="top-item">
+          <div class="top-rank">8</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=Ristorante+A+Fenestella+Marechiaro+Naples" target="_blank" class="map-link">Ужин в 'A Fenestella</a></span>
+              <span class="top-score score-high">8/10</span>
+            </div>
+            <div class="top-why">Терраса буквально на уровне воды в Маречьяро. Морепродукты, закат, звук волн. Или Il Miracolo dei Pesci - на сваях над морем. Бронировать обязательно</div>
+            <div class="top-meta">
+              <span class="top-tag">бронировать</span>
+              <span class="top-tag">~40-60 EUR/чел</span>
+              <span class="top-tag">еда</span>
+            </div>
+          </div>
+        </li>
+        <li class="top-item">
+          <div class="top-rank">9</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=Parco+Archeologico+del+Pausilypon+Naples" target="_blank" class="map-link">Pausilypon + Grotta di Seiano</a></span>
+              <span class="top-score score-good">7/10</span>
+            </div>
+            <div class="top-why">Римская вилла, к которой ведет 770-метровый туннель, вырубленный в скале 2000 лет назад. Ощущение другого мира. Только с гидом - бронировать заранее</div>
+            <div class="top-meta">
+              <span class="top-tag">бронировать</span>
+              <span class="top-tag">~2 часа</span>
+              <span class="top-tag">история</span>
+            </div>
+          </div>
+        </li>
+        <li class="top-item">
+          <div class="top-rank">10</div>
+          <div class="top-body">
+            <div class="top-head">
+              <span class="top-name"><a href="https://www.google.com/maps/search/?api=1&query=Porto+di+Mergellina+Naples" target="_blank" class="map-link">Лодочный тур на закате</a></span>
+              <span class="top-score score-nice">7/10</span>
+            </div>
+            <div class="top-why">Из Мерджеллины вдоль берега Позиллипо. Аперитив на борту, город с воды, закат. Если хотите один вечер сделать особенным - это он. 60-90 EUR/чел</div>
+            <div class="top-meta">
+              <span class="top-tag">60-90 EUR/чел</span>
+              <span class="top-tag">~2 часа</span>
+              <span class="top-tag">романтика</span>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: FOOD                                                     -->
+<!-- ============================================================ -->
+<div class="page" id="page-food">
+
+  <div class="part-header" style="background: linear-gradient(135deg, var(--peach) 0%, var(--sand) 50%, var(--mint) 100%);">
+    <h2>Где есть</h2>
+    <p class="part-tagline">Лучшее с двух берегов</p>
+  </div>
+
+  <div class="section">
+
+    <h3 class="section-title">Сардиния - Альгеро</h3>
+    <div class="recs">
+      <div class="rec-card">
+        <span class="rec-tag restaurant">Ресторан</span>
+        <h4><a href="https://www.google.com/maps/search/?api=1&query=Al+Tuguri+Alghero" target="_blank" class="map-link">Al Tuguri</a></h4>
+        <p>Всего 24 места, камерный и креативный. Морепродукты с характером. Бронировать!</p>
+        <p class="rec-address">Via Majorca 113</p>
+      </div>
+      <div class="rec-card">
+        <span class="rec-tag restaurant">Ресторан</span>
+        <h4><a href="https://www.google.com/maps/search/?api=1&query=Mabrouk+Restaurant+Alghero" target="_blank" class="map-link">Mabrouk</a></h4>
+        <p>Только рыба, меню из сегодняшнего улова. Фикс 40-55 EUR, все включено</p>
+        <p class="rec-address">Via Santa Barbara 4</p>
+      </div>
+      <div class="rec-card">
+        <span class="rec-tag restaurant">Ресторан</span>
+        <h4><a href="https://www.google.com/maps/search/?api=1&query=Trattoria+Lo+Romani+Alghero" target="_blank" class="map-link">Trattoria Lo Romani</a></h4>
+        <p>Рыбное меню уровнем выше. Равиоли с креветками и боттаргой, тунец на гриле</p>
+        <p class="rec-address">Via Lazzaretto 9</p>
+      </div>
+    </div>
+
+    <h4 class="section-title" style="font-size: 1.1rem;">Попробовать на Сардинии</h4>
+    <ul class="try-list">
+      <li><span class="try-emoji">🦞</span><div><span class="try-name">Aragosta alla Catalana</span><br><span class="try-note">Лобстер с томатом и луком - местная классика, доступна с марта по август</span></div></li>
+      <li><span class="try-emoji">🍝</span><div><span class="try-name">Fregola с моллюсками</span><br><span class="try-note">Сардинская паста-крупа с морепродуктами. Только здесь</span></div></li>
+      <li><span class="try-emoji">🧀</span><div><span class="try-name">Seadas</span><br><span class="try-note">Жареное тесто с сыром внутри, мед сверху. Десерт, который запомнится</span></div></li>
+      <li><span class="try-emoji">🍷</span><div><span class="try-name">Vermentino / Cannonau</span><br><span class="try-note">Белое и красное - главные вина Сардинии. К рыбе - Vermentino</span></div></li>
+    </ul>
+
+    <h3 class="section-title" style="margin-top: 3rem;">Неаполь - пиццерии</h3>
+    <div class="recs">
+      <div class="rec-card">
+        <span class="rec-tag pizza">Легенда</span>
+        <h4><a href="https://www.google.com/maps/search/?api=1&query=L'Antica+Pizzeria+da+Michele+Naples" target="_blank" class="map-link">L'Antica Pizzeria da Michele</a></h4>
+        <p>Только Маргарита или Маринара. ~5 EUR. Священный храм пиццы. К открытию в 11:00</p>
+        <p class="rec-address">Via Cesare Sersale 1</p>
+      </div>
+      <div class="rec-card">
+        <span class="rec-tag pizza">Классика</span>
+        <h4><a href="https://www.google.com/maps/search/?api=1&query=Sorbillo+Via+dei+Tribunali+Naples" target="_blank" class="map-link">Sorbillo</a></h4>
+        <p>С 1935 года. Огромная, тонкая, "колесо". Неаполитанский институт на Via dei Tribunali</p>
+        <p class="rec-address">Via dei Tribunali 32</p>
+      </div>
+      <div class="rec-card">
+        <span class="rec-tag pizza">#1 в мире</span>
+        <h4><a href="https://www.google.com/maps/search/?api=1&query=Diego+Vitagliano+Pizzeria+Santa+Lucia+Naples" target="_blank" class="map-link">Diego Vitagliano</a></h4>
+        <p>Современный стиль, пышный "canotto" борт. Стабильно #1 в мировых рейтингах. Бронировать</p>
+        <p class="rec-address">Santa Lucia</p>
+      </div>
+      <div class="rec-card">
+        <span class="rec-tag pizza">Для своих</span>
+        <h4><a href="https://www.google.com/maps/search/?api=1&query=Pizzeria+Starita+Via+Materdei+Naples" target="_blank" class="map-link">Starita</a></h4>
+        <p>С 1901 года, любимое место Софи Лорен. Меньше туристов. Жареная пицца (pizza fritta)!</p>
+        <p class="rec-address">Via Materdei 27/28</p>
+      </div>
+    </div>
+
+    <h3 class="section-title">Неаполь - рестораны</h3>
+    <div class="recs">
+      <div class="rec-card">
+        <span class="rec-tag restaurant">У воды</span>
+        <h4><a href="https://www.google.com/maps/search/?api=1&query=Ristorante+A+Fenestella+Marechiaro+Naples" target="_blank" class="map-link">'A Fenestella</a></h4>
+        <p>Маречьяро, терраса прямо у воды. Морепродукты на закате. Бронировать обязательно</p>
+      </div>
+      <div class="rec-card">
+        <span class="rec-tag restaurant">Над морем</span>
+        <h4><a href="https://www.google.com/maps/search/?api=1&query=Il+Miracolo+dei+Pesci+Posillipo+Naples" target="_blank" class="map-link">Il Miracolo dei Pesci</a></h4>
+        <p>Буквально на сваях над водой. Звонить для резерва</p>
+      </div>
+      <div class="rec-card">
+        <span class="rec-tag restaurant">Мишлен</span>
+        <h4><a href="https://www.google.com/maps/search/?api=1&query=Palazzo+Petrucci+Via+Posillipo+Naples" target="_blank" class="map-link">Palazzo Petrucci</a></h4>
+        <p>Via Posillipo 16C. Высокая кухня из морепродуктов. На особый вечер</p>
+      </div>
+    </div>
+
+    <h4 class="section-title" style="font-size: 1.1rem;">Попробовать в Неаполе</h4>
+    <ul class="try-list">
+      <li><span class="try-emoji">🍕</span><div><span class="try-name">Маргарита в Da Michele</span><br><span class="try-note">Всего два пункта в меню. ~5 EUR. Меняет жизнь</span></div></li>
+      <li><span class="try-emoji">🥐</span><div><span class="try-name">Sfogliatella</span><br><span class="try-note">Riccia (хрустящие слои) или frolla (мягкая). THE неаполитанская выпечка</span></div></li>
+      <li><span class="try-emoji">🍩</span><div><span class="try-name">Baba (ромовая баба)</span><br><span class="try-note">Пропитана ромовым сиропом. Еще одна икона. С эспрессо - идеально</span></div></li>
+      <li><span class="try-emoji">🍟</span><div><span class="try-name">Cuoppo</span><br><span class="try-note">Бумажный кулек с жареными морепродуктами и овощами. Street food на ходу</span></div></li>
+      <li><span class="try-emoji">🍕</span><div><span class="try-name">Pizza fritta</span><br><span class="try-note">Жареная пицца - неаполитанская уличная классика. В Starita лучшая</span></div></li>
+      <li><span class="try-emoji">☕</span><div><span class="try-name">Эспрессо у стойки</span><br><span class="try-note">Стоя, у бара. Дешевле и по-неаполитански</span></div></li>
+    </ul>
+
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: TIPS                                                     -->
+<!-- ============================================================ -->
+<div class="page" id="page-tips">
+
+  <div class="part-header" style="background: linear-gradient(135deg, var(--lavender) 0%, var(--sand) 100%);">
+    <h2>Полезное</h2>
+    <p class="part-tagline">Чтоб не тратить время на мелочи</p>
+  </div>
+
+  <div class="section">
+
+    <div class="tips" style="margin-top: 2rem;">
+      <h3>Сардиния - на машине</h3>
+      <div class="tip-grid">
+        <div class="tip-item">
+          <strong>Парковка</strong>
+          <span>Белые линии = бесплатно. Синие = платно (~1 EUR/ч). Желтые = запрещено. Лучший лот: <a href="https://www.google.com/maps/search/?api=1&query=Piazzale+della+Pace+Alghero" target="_blank" class="map-link">Parcheggio Piazzale della Pace</a> у порта</span>
+        </div>
+        <div class="tip-item">
+          <strong>ZTL-зона</strong>
+          <span>НЕ заезжать в старый город - камеры, штрафы до 700 EUR. Паркуемся снаружи, идем пешком</span>
+        </div>
+        <div class="tip-item">
+          <strong>Вождение</strong>
+          <span>Дороги хорошие, но узкие на побережье. Скрытые камеры в зонах 30 км/ч в деревнях</span>
+        </div>
+        <div class="tip-item">
+          <strong>Заправки</strong>
+          <span>Могут закрываться на обед (13:00-15:30). Self-service терминалы работают всегда, принимают карты</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tips">
+      <h3>Неаполь - транспорт</h3>
+      <div class="tip-grid">
+        <div class="tip-item">
+          <strong>Автобус 140</strong>
+          <span>Ваша главная линия из Позиллипо. Идет вдоль <a href="https://www.google.com/maps/search/?api=1&query=Via+Posillipo+Naples" target="_blank" class="map-link">Via Posillipo</a> до <a href="https://www.google.com/maps/search/?api=1&query=Mergellina+Naples" target="_blank" class="map-link">Мерджеллины</a> (метро/порт)</span>
+        </div>
+        <div class="tip-item">
+          <strong>Метро</strong>
+          <span>Линии 1 и 2 покрывают центр. Дневной проездной ~4.50 EUR. Станции линии 1 - произведения искусства</span>
+        </div>
+        <div class="tip-item">
+          <strong>Такси</strong>
+          <span>Только официальные белые. Просите tariffa predeterminata для фиксированной цены (аэропорт, вокзал)</span>
+        </div>
+        <div class="tip-item">
+          <strong>В Помпеи</strong>
+          <span>Circumvesuviana от <a href="https://www.google.com/maps/search/?api=1&query=Napoli+Piazza+Garibaldi+Station" target="_blank" class="map-link">Napoli Garibaldi</a>. Отдельный билет, ~4 EUR. ~40 минут</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tips">
+      <h3>Безопасность</h3>
+      <div class="tip-grid">
+        <div class="tip-item">
+          <strong>Общее</strong>
+          <span>Сумки спереди, телефон в переднем кармане. Стандартная городская осторожность</span>
+        </div>
+        <div class="tip-item">
+          <strong>Где внимательнее</strong>
+          <span>Circumvesuviana, переполненное метро, толпы на Спакканаполи. Позиллипо и <a href="https://www.google.com/maps/search/?api=1&query=Chiaia+Naples" target="_blank" class="map-link">Chiaia</a> - очень безопасны</span>
+        </div>
+        <div class="tip-item">
+          <strong>Где гулять</strong>
+          <span>Centro Storico, Chiaia, набережная Мерджеллины, <a href="https://www.google.com/maps/search/?api=1&query=Vomero+Naples" target="_blank" class="map-link">Вомеро</a>. Все безопасно для туристов</span>
+        </div>
+        <div class="tip-item">
+          <strong>Ночью лучше пропустить</strong>
+          <span>Район за <a href="https://www.google.com/maps/search/?api=1&query=Napoli+Centrale+Station" target="_blank" class="map-link">Napoli Centrale</a>, Forcella после темноты (днем - ок)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tips">
+      <h3>Забронировать заранее</h3>
+      <div class="tip-grid">
+        <div class="tip-item">
+          <strong><a href="https://www.google.com/maps/search/?api=1&query=Al+Tuguri+Alghero" target="_blank" class="map-link">Al Tuguri</a> (Альгеро)</strong>
+          <span>Всего 24 места. Бронь за 2-3 дня, особенно на субботу</span>
+        </div>
+        <div class="tip-item">
+          <strong><a href="https://www.google.com/maps/search/?api=1&query=Scavi+di+Pompei" target="_blank" class="map-link">Помпеи</a></strong>
+          <span>Skip-the-line билеты на официальном сайте</span>
+        </div>
+        <div class="tip-item">
+          <strong><a href="https://www.google.com/maps/search/?api=1&query=Ristorante+A+Fenestella+Marechiaro+Naples" target="_blank" class="map-link">'A Fenestella</a></strong>
+          <span>Обязательно, особенно на пятницу/субботу</span>
+        </div>
+        <div class="tip-item">
+          <strong><a href="https://www.google.com/maps/search/?api=1&query=Parco+Archeologico+del+Pausilypon+Naples" target="_blank" class="map-link">Pausilypon</a></strong>
+          <span>Только с гидом, визиты по предзаписи</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<div class="footer">
+  <h2>Buon viaggio!</h2>
+  <p>Сардиния и Неаполь, 6-11 мая 2026</p>
+</div>
+
+<!-- ============ JS ============ -->
+<script>
+function showPage(pageId, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + pageId).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: document.querySelector('.nav').offsetTop, behavior: 'smooth' });
+}
+
+function showDay(region, dayId, btn) {
+  const tabsContainer = document.getElementById(region + '-tabs');
+  tabsContainer.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+
+  const section = tabsContainer.closest('.page');
+  section.querySelectorAll('.day-content').forEach(d => d.classList.remove('active'));
+  document.getElementById(region + '-day-' + dayId).classList.add('active');
+}
+
+function showOption(group, option, btn) {
+  btn.parentElement.querySelectorAll('.option-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  document.querySelectorAll('[id^="' + group + '-option-"]').forEach(c => c.classList.remove('active'));
+  document.getElementById(group + '-option-' + option).classList.add('active');
+}
+</script>
+
+</body>
+</html>
